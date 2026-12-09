@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArenaBattle — Турнирная сетка</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="tier-guest">
+
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="?" class="logo" id="nav-home" title="На главную">
+                <span class="logo-badge">VS</span>
+                <span>ARENA<span class="text-yellow">BATTLE</span></span>
+            </a>
+
+            <div class="nav-actions">
+                <button type="button" class="btn btn-secondary btn-sm" id="nav-plans-btn">💎 Тарифы</button>
+                <button type="button" class="btn btn-primary btn-sm" id="nav-auth-btn">👤 Войти</button>
+
+                <div id="nav-user-box" class="user-panel hidden">
+                    <span id="nav-tier-badge" class="tier-badge tier-player">🎮 ИГРОК</span>
+                    <span id="nav-username" class="username-label">Player</span>
+                    <button type="button" class="btn btn-secondary btn-sm" id="nav-history-btn">🏆 Профиль</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="nav-logout-btn" title="Выйти">🚪</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-container">
+
+        <!-- ЭКРАН 1: СОЗДАНИЕ ТУРНИРА -->
+        <section id="screen-create" class="card">
+            <div class="card-header-line"></div>
+            <h1>Создать турнирную сетку</h1>
+            <p class="subtitle">Введите 4, 8 или 16 претендентов — система проведет жеребьевку и столкнет их в битве на выбывание.</p>
+
+            <div id="guest-banner" class="guest-notice">
+                🔒 Вы в гостевом режиме. <a href="#" id="banner-login-link">Войдите в аккаунт</a>, чтобы сохранять историю, открывать <strong>достижения</strong> и выбрать подписку <strong>Игрок / PRO / Батя</strong>!
+            </div>
+
+            <div id="error-box" class="alert-error hidden"></div>
+
+            <div class="presets">
+                <button type="button" class="preset-btn" data-preset="movies">🎬 Культовое кино (8)</button>
+                <button type="button" class="preset-btn" data-preset="games">🎮 Легенды видеоигр (8)</button>
+                <button type="button" class="preset-btn" data-preset="music">🎧 Рок-группы (4)</button>
+                <button type="button" class="preset-btn" data-preset="mega16">🔥 Мега-турнир IT (16 • PRO)</button>
+            </div>
+
+            <form id="create-form">
+                <div class="form-group">
+                    <label for="preset-title">Название турнира</label>
+                    <input type="text" id="preset-title" required value="Лучший фильм всех времен">
+                </div>
+
+                <div class="form-group">
+                    <div class="label-row">
+                        <label for="preset-items">Список участников (каждый с новой строки)</label>
+                        <span id="counter" class="badge">8 шт.</span>
+                    </div>
+                    <textarea id="preset-items" rows="8" required>Интерстеллар
+Начало
+Бойцовский клуб
+Матрица
+Властелин колец
+Побег из Шоушенка
+Криминальное чтиво
+Темный рыцарь</textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full">⚡ Провести жеребьевку и начать</button>
+            </form>
+        </section>
+
+        <!-- ЭКРАН 2: АРЕНА (ДУЭЛЬ КАРТОЧЕК 1 НА 1) -->
+        <section id="screen-battle" class="battle-wrapper hidden">
+            <div class="battle-header">
+                <span id="battle-round" class="round-pill">1/4 финала</span>
+                <span id="fx-status-badge" class="fx-badge hidden">⚡ FX: ИГРОК</span>
+                <h1 id="battle-title">Название турнира</h1>
+
+                <div class="progress-wrap">
+                    <div class="progress-meta">
+                        <span id="progress-text">Матч 1 из 7</span>
+                        <span id="progress-percent" class="text-yellow">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="arena" id="arena-box">
+                <div class="vs-badge" id="vs-badge">VS</div>
+
+                <div class="duel-card contender-btn" id="card-0" data-winner="0" role="button" tabindex="0">
+                    <div class="duel-card-top">
+                        <span class="duel-seed">КОРНЕР #01 <kbd class="kbd-hint">[←]</kbd></span>
+                        <span class="duel-dot"></span>
+                    </div>
+                    <div class="duel-card-body">
+                        <h2 id="contender-0" class="contender-name">Участник 1</h2>
+                    </div>
+                    <div class="duel-card-footer">
+                        <span class="duel-cta">ОТДАТЬ ГОЛОС ➔</span>
+                    </div>
+                </div>
+
+                <div class="duel-card contender-btn" id="card-1" data-winner="1" role="button" tabindex="0">
+                    <div class="duel-card-top">
+                        <span class="duel-seed">КОРНЕР #02 <kbd class="kbd-hint">[→]</kbd></span>
+                        <span class="duel-dot"></span>
+                    </div>
+                    <div class="duel-card-body">
+                        <h2 id="contender-1" class="contender-name">Участник 2</h2>
+                    </div>
+                    <div class="duel-card-footer">
+                        <span class="duel-cta">ОТДАТЬ ГОЛОС ➔</span>
+                    </div>
+                </div>
+            </div>
+                        <!-- Тактическая панель для PRO и БАТЯ -->
+                        <div class="arena-tools">
+                            <button type="button" id="coinflip-btn" class="btn btn-secondary btn-sm hidden">🎲 Бросить монетку (PRO)</button>
+                            <button type="button" id="undo-btn" class="btn btn-secondary btn-sm hidden">⏪ Отменить ход (БАТЯ)</button>
+                        </div>
+            
+        </section>
+        <!-- ЭКРАН 3: ПОБЕДИТЕЛЬ И ИТОГОВАЯ СЕТКА -->
+        <section id="screen-winner" class="card card-wide hidden">
+            <div class="winner-box">
+                <div class="trophy">🏆</div>
+                <span id="winner-subtitle" class="round-pill">Чемпион турнира</span>
+                <h1 id="champion-name" class="champion-title">Победитель</h1>
+
+                <div class="winner-actions">
+                    <button type="button" id="copy-link-btn" class="btn btn-primary">🔗 Поделиться ссылкой</button>
+                    <button type="button" id="rematch-btn" class="btn btn-secondary hidden">🔄 Реванш (PRO)</button>
+                    <button type="button" id="export-btn" class="btn btn-secondary hidden">📥 Скачать отчёт (БАТЯ)</button>
+                    <button type="button" id="restart-btn" class="btn btn-secondary">+ Новый турнир</button>
+                </div>
+            </div>
+
+            <div class="bracket-title">Итоговая турнирная сетка плей-офф</div>
+            <div id="bracket-grid" class="bracket-grid"></div>
+        </section>
+
+        <!-- ЭКРАН 4: ПРОФИЛЬ, ДОСТИЖЕНИЯ И ИСТОРИЯ -->
+        <section id="screen-history" class="card card-wide hidden">
+            <div class="card-header-line"></div>
+            <div class="profile-top-bar">
+                <div>
+                    <h1>Профиль игрока</h1>
+                    <p class="subtitle">Ваш тариф, прогресс достижений и сохранённые турниры</p>
+                </div>
+                <div id="batya-color-box" class="batya-customizer hidden">
+                    <label for="batya-color-picker" style="margin:0;">👑 Цвет арены (БАТЯ):</label>
+                    <input type="color" id="batya-color-picker" value="#f43f5e">
+                </div>
+            </div>
+
+            <div class="ach-header-bar">
+                <div class="ach-progress-block">
+                    <div class="bracket-title" style="margin-bottom: 6px;">
+                        Прогресс достижений: <span id="ach-progress-text" class="text-yellow">0 / 15 (0%)</span>
+                    </div>
+                    <div class="progress-bar ach-progress-bar">
+                        <div id="ach-progress-fill" class="progress-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="ach-filters">
+                    <button type="button" class="preset-btn ach-filter active" data-filter="all">Все</button>
+                    <button type="button" class="preset-btn ach-filter" data-filter="unlocked">Открытые</button>
+                    <button type="button" class="preset-btn ach-filter" data-filter="locked">Закрытые</button>
+                </div>
+            </div>
+            <div id="achievements-grid" class="achievements-grid"></div>
+
+            <div class="bracket-title" style="margin-top: 28px;">История битв</div>
+            <div id="history-list" class="history-list"></div>
+        </section>
+
+    </main>
+
+    <!-- МОДАЛЬНОЕ ОКНО ТАРИФОВ И ПОДПИСОК -->
+    <div id="plans-modal" class="modal-backdrop hidden">
+        <div class="modal-card modal-wide">
+            <div class="card-header-line"></div>
+            <button type="button" class="modal-close" id="plans-close">✕</button>
+            <h1>Выберите уровень подписки</h1>
+            <p class="subtitle">Разные уровни открывают уникальные цвета и спецэффекты дуэли, большие сетки и бонусы</p>
+
+            <div class="plans-grid">
+                <div class="plan-card" data-plan="player">
+                    <div class="plan-header">
+                        <span class="tier-badge tier-player">🎮 ИГРОК</span>
+                        <div class="plan-price">0 ₽ <span>/ навсегда</span></div>
+                    </div>
+                    <ul class="plan-features">
+                        <li>✓ Базовый эффект победы и 14 искр</li>
+                        <li>✓ Сохранение истории в БД</li>
+                        <li>✓ Система из 15 достижений</li>
+                        <li>✓ Сетки на 4 и 8 участников</li>
+                    </ul>
+                    <button type="button" class="btn btn-secondary btn-full select-plan-btn" data-tier="player">Выбрать ИГРОК</button>
+                </div>
+
+                <div class="plan-card plan-pro" data-plan="pro">
+                    <div class="plan-header">
+                        <span class="tier-badge tier-pro">⚡ PRO</span>
+                        <div class="plan-price">299 ₽ <span>/ демо-доступ</span></div>
+                    </div>
+                    <ul class="plan-features">
+                        <li>⚡ <strong>Эффект «Молния»</strong> (ударная волна + 28 световых лучей)</li>
+                        <li>🎲 <strong>«Бросок монетки»</strong> в дуэли</li>
+                        <li>✓ Доступ к <strong>мега-сеткам на 16</strong> и <strong>Реваншу</strong></li>
+                    </ul>
+                    <button type="button" class="btn btn-primary btn-full select-plan-btn" data-tier="pro">Активировать PRO</button>
+                </div>
+
+                <div class="plan-card plan-batya" data-plan="batya">
+                    <div class="plan-header">
+                        <span class="tier-badge tier-batya">👑 БАТЯ</span>
+                        <div class="plan-price">999 ₽ <span>/ демо-доступ</span></div>
+                    </div>
+                    <ul class="plan-features">
+                        <li>💥 <strong>Эффект «Нокаут»</strong> (тряска арены, двойная волна и салют)</li>
+                        <li>⏪ <strong>Отмена хода (Undo)</strong> при мисклике</li>
+                        <li>📥 <strong>Скачивание TXT-отчёта</strong> сетки</li>
+                        <li>✓ Все возможности PRO</li>
+                    </ul>
+                    <button type="button" class="btn btn-primary btn-full select-plan-btn" data-tier="batya">Стать БАТЕЙ</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО ВХОДА / РЕГИСТРАЦИИ -->
+    <div id="auth-modal" class="modal-backdrop hidden">
+        <div class="modal-card">
+            <div class="card-header-line"></div>
+            <button type="button" class="modal-close" id="auth-close">✕</button>
+
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab active" data-tab="login">Вход</button>
+                <button type="button" class="auth-tab" data-tab="register">Регистрация</button>
+            </div>
+
+            <div id="auth-error" class="alert-error hidden"></div>
+
+            <form id="auth-form">
+                <div class="form-group">
+                    <label for="auth-username">Логин игрока</label>
+                    <input type="text" id="auth-username" required minlength="3" placeholder="Минимум 3 символа">
+                </div>
+
+                <div class="form-group">
+                    <label for="auth-password">Пароль</label>
+                    <div class="password-wrap">
+                        <input type="password" id="auth-password" required minlength="6" placeholder="Минимум 6 символов">
+                        <button type="button" class="eye-btn" data-target="auth-password" title="Показать/скрыть пароль">👁️</button>
+                    </div>
+                </div>
+
+                <div class="form-group hidden" id="auth-confirm-group">
+                    <label for="auth-password-confirm">Подтверждение пароля</label>
+                    <div class="password-wrap">
+                        <input type="password" id="auth-password-confirm" minlength="6" placeholder="Повторите пароль ещё раз">
+                        <button type="button" class="eye-btn" data-target="auth-password-confirm" title="Показать/скрыть пароль">👁️</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full" id="auth-submit-btn">Войти в аккаунт</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        ARENABATTLE // SINGLE ELIMINATION ENGINE • PHP 8 & SQLITE
+    </footer>
+
+    <script src="assets/js/achievements.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1127 @@
+:root {
+    --bg-black: #08080a;
+    --bg-surface: #111115;
+    --bg-card: #16161c;
+    --bg-input: #0b0b0e;
+    --border: #27272f;
+    --yellow: #facc15;
+    --yellow-hover: #eab308;
+    --yellow-glow: rgba(250, 204, 21, 0.25);
+    --text-white: #fafafa;
+    --text-gray: #9ca3af;
+    --danger: #ef4444;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.hidden {
+    display: none !important;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-black);
+    background-image: 
+        linear-gradient(rgba(250, 204, 21, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(250, 204, 21, 0.03) 1px, transparent 1px);
+    background-size: 32px 32px;
+    color: var(--text-white);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.text-yellow {
+    color: var(--yellow);
+}
+
+/* Навбар */
+.navbar {
+    background: rgba(11, 11, 14, 0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+.navbar-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    text-decoration: none;
+    font-size: 1.3rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    color: var(--text-white);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-badge {
+    background: var(--yellow);
+    color: #000;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 900;
+    box-shadow: 0 0 15px var(--yellow-glow);
+}
+
+.footer {
+    text-align: center;
+    padding: 18px;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: var(--text-gray);
+    border-top: 1px solid var(--border);
+    background: var(--bg-surface);
+}
+
+/* Контейнеры */
+.main-container {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 36px 20px;
+}
+
+.card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    width: 100%;
+    max-width: 680px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7);
+    position: relative;
+    overflow: hidden;
+}
+
+.card-header-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--yellow);
+}
+
+.card-wide {
+    max-width: 980px;
+}
+
+h1 {
+    font-size: 1.85rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: var(--text-gray);
+    font-size: 0.95rem;
+    margin-bottom: 24px;
+    line-height: 1.5;
+}
+/* Формы и инпуты */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-gray);
+    margin-bottom: 6px;
+}
+
+input[type="text"],
+textarea {
+    width: 100%;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 15px;
+    color: var(--text-white);
+    font-size: 0.95rem;
+    font-family: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+textarea {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    line-height: 1.5;
+    resize: vertical;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--yellow);
+    box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.12);
+}
+
+/* Кнопки */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.15s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.btn-primary {
+    background: var(--yellow);
+    color: #000;
+    box-shadow: 0 4px 20px var(--yellow-glow);
+}
+
+.btn-primary:hover {
+    background: var(--yellow-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(250, 204, 21, 0.4);
+}
+
+.btn-secondary {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-white);
+    font-size: 0.8rem;
+    padding: 9px 16px;
+}
+
+.btn-secondary:hover {
+    border-color: var(--yellow);
+    color: var(--yellow);
+}
+
+.btn-full {
+    width: 100%;
+}
+
+/* Пресеты и бейджи */
+.presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.preset-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-white);
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.preset-btn:hover {
+    border-color: var(--yellow);
+    color: var(--yellow);
+}
+
+.badge {
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--bg-card);
+}
+
+.badge-ok { background: rgba(250, 204, 21, 0.15); color: var(--yellow); border: 1px solid rgba(250, 204, 21, 0.4); }
+.badge-err { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); }
+
+.alert-error {
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid var(--danger);
+    color: #fca5a5;
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+}
+
+/* Экран дуэли: шапка и прогресс-бар */
+.battle-wrapper {
+    width: 100%;
+    max-width: 960px;
+}
+
+.battle-header {
+    text-align: center;
+    margin-bottom: 36px;
+}
+
+.round-pill {
+    display: inline-block;
+    background: rgba(250, 204, 21, 0.12);
+    color: var(--yellow);
+    border: 1px solid rgba(250, 204, 21, 0.35);
+    padding: 5px 16px;
+    border-radius: 99px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 12px;
+}
+
+.progress-wrap {
+    max-width: 440px;
+    margin: 18px auto 0;
+}
+
+.progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-gray);
+    margin-bottom: 8px;
+}
+
+.progress-bar {
+    height: 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--yellow);
+    box-shadow: 0 0 12px var(--yellow-glow);
+    transition: width 0.35s ease;
+}
+
+/* Арена и значок VS */
+.arena {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    position: relative;
+}
+
+.vs-badge {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(-6deg);
+    width: 60px;
+    height: 60px;
+    background: var(--yellow);
+    color: #000;
+    border: 4px solid var(--bg-black);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    font-weight: 900;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 20px var(--yellow-glow);
+    z-index: 5;
+    pointer-events: none;
+}
+/* Игровые карточки дуэли */
+.duel-card {
+    background: linear-gradient(165deg, var(--bg-card) 0%, var(--bg-input) 100%);
+    border: 2px solid var(--border);
+    border-radius: 18px;
+    min-height: 290px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    user-select: none;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.2s, box-shadow 0.22s;
+}
+
+.duel-card:hover {
+    transform: translateY(-8px) scale(1.015);
+    border-color: var(--yellow);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7), 0 0 25px var(--yellow-glow);
+}
+
+.duel-card:active {
+    transform: translateY(-2px) scale(0.99);
+}
+
+.duel-card-top {
+    padding: 16px 22px;
+    background: rgba(255, 255, 255, 0.02);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.duel-seed {
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--text-gray);
+}
+
+.duel-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--border);
+    transition: background 0.2s, box-shadow 0.2s;
+}
+
+.duel-card:hover .duel-dot {
+    background: var(--yellow);
+    box-shadow: 0 0 10px var(--yellow);
+}
+
+.duel-card-body {
+    flex-grow: 1;
+    padding: 32px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.contender-name {
+    font-size: 1.75rem;
+    font-weight: 900;
+    line-height: 1.25;
+    color: var(--text-white);
+    transition: color 0.2s;
+}
+
+.duel-card:hover .contender-name {
+    color: var(--yellow);
+}
+
+.duel-card-footer {
+    padding: 16px;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.35);
+    border-top: 1px solid var(--border);
+    transition: background 0.2s;
+}
+
+.duel-cta {
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--text-gray);
+    transition: color 0.2s;
+}
+
+.duel-card:hover .duel-card-footer {
+    background: var(--yellow);
+}
+
+.duel-card:hover .duel-cta {
+    color: #000;
+}
+
+/* Экран победителя и сетка плей-офф */
+.winner-box {
+    text-align: center;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 32px;
+}
+
+.trophy {
+    font-size: 4rem;
+    margin-bottom: 8px;
+    filter: drop-shadow(0 0 20px var(--yellow-glow));
+}
+
+.champion-title {
+    font-size: 2.5rem;
+    font-weight: 900;
+    margin: 12px 0 26px;
+    color: var(--yellow);
+    text-shadow: 0 0 30px var(--yellow-glow);
+}
+
+.winner-actions {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.bracket-title {
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-gray);
+    margin-bottom: 18px;
+}
+
+.bracket-grid {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding-bottom: 12px;
+}
+
+.bracket-round {
+    flex: 1;
+    min-width: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    gap: 16px;
+}
+
+.round-header {
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #000;
+    background: var(--yellow);
+    padding: 8px;
+    border-radius: 8px;
+}
+
+.match-card {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    font-size: 0.85rem;
+}
+
+.match-player {
+    padding: 11px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.match-player:first-child {
+    border-bottom: 1px solid var(--border);
+}
+
+.match-player.is-winner {
+    background: rgba(250, 204, 21, 0.12);
+    color: var(--yellow);
+    font-weight: 800;
+}
+
+.match-player.is-loser {
+    color: #52525b;
+    text-decoration: line-through;
+}
+
+@media (max-width: 680px) {
+    .arena {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .vs-badge {
+        display: none;
+    }
+    .duel-card {
+        min-height: 200px;
+    }
+}
+/* ==========================================
+   АККАУНТЫ, МОДАЛКА, ИСТОРИЯ И BATTLE FX
+   ========================================== */
+   .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-sm {
+    padding: 8px 14px;
+    font-size: 0.78rem;
+}
+
+.user-panel {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 4px 8px 4px 10px;
+    border-radius: 10px;
+}
+
+.pro-tag {
+    background: var(--yellow);
+    color: #000;
+    font-size: 0.7rem;
+    font-weight: 900;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.username-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-white);
+    margin-right: 4px;
+}
+
+.guest-notice {
+    background: rgba(250, 204, 21, 0.08);
+    border: 1px dashed rgba(250, 204, 21, 0.4);
+    color: var(--text-gray);
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+.guest-notice a,
+.guest-notice strong {
+    color: var(--yellow);
+    font-weight: 700;
+}
+
+.fx-badge {
+    display: inline-block;
+    background: var(--yellow);
+    color: #000;
+    padding: 4px 10px;
+    border-radius: 99px;
+    font-size: 0.75rem;
+    font-weight: 900;
+    margin-left: 8px;
+    margin-bottom: 12px;
+    box-shadow: 0 0 12px var(--yellow-glow);
+}
+
+/* Модальное окно авторизации */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.82);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 50;
+}
+
+.modal-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    width: 100%;
+    max-width: 420px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9);
+}
+
+.modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: none;
+    border: none;
+    color: var(--text-gray);
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.modal-close:hover {
+    color: var(--yellow);
+}
+
+.auth-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+}
+
+.auth-tab {
+    flex: 1;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    color: var(--text-gray);
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.auth-tab.active {
+    background: var(--yellow);
+    color: #000;
+    border-color: var(--yellow);
+}
+
+input[type="password"] {
+    width: 100%;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 15px;
+    color: var(--text-white);
+    font-size: 0.95rem;
+}
+
+input[type="password"]:focus {
+    outline: none;
+    border-color: var(--yellow);
+}
+
+/* История турниров */
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.history-item {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    transition: border-color 0.2s;
+}
+
+.history-item:hover {
+    border-color: var(--yellow);
+}
+
+.history-item-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+.history-item-meta {
+    font-size: 0.8rem;
+    color: var(--text-gray);
+}
+
+/* ==========================================
+   ЭФФЕКТЫ БИТВЫ (ТОЛЬКО ДЛЯ АВТОРИЗОВАННЫХ)
+   ========================================== */
+@keyframes cardWinPulse {
+    0% { transform: scale(1); box-shadow: 0 0 0 rgba(250, 204, 21, 0); }
+    40% { transform: scale(1.05); border-color: #fff; background: var(--yellow); color: #000; box-shadow: 0 0 50px var(--yellow); }
+    100% { transform: scale(1.02); border-color: var(--yellow); box-shadow: 0 0 30px var(--yellow-glow); }
+}
+
+@keyframes cardLoseFade {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(0.92) translateY(10px); opacity: 0.25; filter: grayscale(1); }
+}
+
+@keyframes vsImpact {
+    0% { transform: translate(-50%, -50%) rotate(-6deg) scale(1); }
+    30% { transform: translate(-50%, -50%) rotate(12deg) scale(1.4); background: #fff; }
+    60% { transform: translate(-50%, -50%) rotate(-12deg) scale(1.2); }
+    100% { transform: translate(-50%, -50%) rotate(-6deg) scale(1); }
+}
+
+.fx-win {
+    animation: cardWinPulse 0.45s ease forwards !important;
+    z-index: 10;
+}
+
+.fx-win .contender-name,
+.fx-win .duel-seed {
+    color: #000 !important;
+}
+
+.fx-lose {
+    animation: cardLoseFade 0.45s ease forwards !important;
+}
+
+.fx-vs-hit {
+    animation: vsImpact 0.45s ease !important;
+}
+
+/* Частицы искр при победе */
+.spark-particle {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    background: var(--yellow);
+    border-radius: 2px;
+    pointer-events: none;
+    z-index: 100;
+    animation: sparkFly 0.7s ease-out forwards;
+}
+
+@keyframes sparkFly {
+    0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
+    100% { transform: translate(var(--tx), var(--ty)) scale(0) rotate(360deg); opacity: 0; }
+}
+/* Подсказки клавиш и сетка достижений */
+.kbd-hint {
+    background: var(--bg-black);
+    border: 1px solid var(--border);
+    color: var(--yellow);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.68rem;
+    margin-left: 6px;
+}
+
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+}
+
+.ach-card {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    opacity: 0.45;
+    filter: grayscale(1);
+    transition: all 0.2s;
+}
+
+.ach-card.unlocked {
+    opacity: 1;
+    filter: none;
+    border-color: var(--yellow);
+    background: rgba(250, 204, 21, 0.06);
+}
+
+.ach-icon {
+    font-size: 1.75rem;
+}
+
+.ach-title {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--text-white);
+}
+
+.ach-card.unlocked .ach-title {
+    color: var(--yellow);
+}
+
+.ach-desc {
+    font-size: 0.75rem;
+    color: var(--text-gray);
+    margin-top: 2px;
+}
+/* Панель фильтрации и карточек 100 достижений */
+.ach-header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.ach-filters {
+    display: flex;
+    gap: 6px;
+}
+
+.ach-filter.active {
+    background: var(--yellow);
+    color: #000;
+    border-color: var(--yellow);
+}
+
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 12px;
+    max-height: 440px;
+    overflow-y: auto;
+    padding-right: 6px;
+}
+
+.ach-rarity {
+    font-size: 0.65rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    display: inline-block;
+    margin-bottom: 3px;
+}
+
+.rarity-common { color: #9ca3af; }
+.rarity-rare { color: #38bdf8; }
+.rarity-epic { color: #c084fc; }
+.rarity-legendary { color: var(--yellow); }
+
+.ach-card.unlocked.r-rare { border-color: #38bdf8; }
+.ach-card.unlocked.r-epic { border-color: #c084fc; }
+.ach-card.unlocked.r-legendary { border-color: var(--yellow); box-shadow: 0 0 15px var(--yellow-glow); }
+
+/* Всплывающее уведомление (Toast) при получении ачивки */
+.ach-toast-container {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 100;
+    pointer-events: none;
+}
+
+.ach-toast {
+    background: var(--bg-surface);
+    border: 2px solid var(--yellow);
+    border-radius: 12px;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8), 0 0 20px var(--yellow-glow);
+    animation: toastSlideIn 0.35s ease forwards;
+}
+
+@keyframes toastSlideIn {
+    from { transform: translateX(120%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+/* Поле пароля с кнопкой просмотра */
+.password-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-wrap input {
+    padding-right: 44px;
+}
+
+.eye-btn {
+    position: absolute;
+    right: 10px;
+    background: none;
+    border: none;
+    color: var(--text-gray);
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 4px;
+    line-height: 1;
+    transition: color 0.2s, transform 0.15s;
+}
+
+.eye-btn:hover {
+    color: var(--yellow);
+    transform: scale(1.1);
+}
+/* Прогресс-бар достижений в профиле */
+.ach-progress-block {
+    flex: 1;
+    min-width: 240px;
+    max-width: 380px;
+}
+
+.ach-progress-bar {
+    height: 10px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+}
+/* ==========================================
+   СИСТЕМА ПОДПИСОК (ЧЕРНО-ЖЕЛТАЯ ГАММА)
+   ========================================== */
+   .tier-badge {
+    font-size: 0.72rem;
+    font-weight: 900;
+    padding: 3px 8px;
+    border-radius: 6px;
+    letter-spacing: 0.04em;
+    display: inline-block;
+}
+
+.tier-player { background: #27272f; color: var(--text-white); border: 1px solid #3f3f46; }
+.tier-pro { background: var(--yellow); color: #000; }
+.tier-batya {
+    background: #000;
+    color: var(--yellow);
+    border: 1.5px solid var(--yellow);
+    box-shadow: 0 0 12px var(--yellow-glow);
+}
+
+.modal-wide { max-width: 880px; }
+
+.plans-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+}
+
+.plan-card {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.plan-card.plan-pro { border-color: rgba(250, 204, 21, 0.45); }
+.plan-card.plan-batya {
+    border: 2px solid var(--yellow);
+    background: linear-gradient(180deg, rgba(250, 204, 21, 0.08), var(--bg-input));
+}
+
+.plan-price {
+    font-size: 1.5rem;
+    font-weight: 900;
+    margin-top: 10px;
+}
+
+.plan-price span {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-gray);
+}
+
+.plan-features {
+    list-style: none;
+    font-size: 0.85rem;
+    color: var(--text-gray);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.plan-features strong { color: var(--text-white); }
+
+.arena-tools {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+}
+
+/* ==========================================
+   УНИКАЛЬНАЯ ФИЗИКА ЭФФЕКТОВ ПО ТАРИФАМ
+   ========================================== */
+/* 1. ИГРОК: Стандартный импульс */
+.fx-win-player {
+    animation: cardWinPulse 0.42s ease forwards !important;
+}
+
+/* 2. PRO: Рывок молнии */
+@keyframes proDashWin {
+    0% { transform: scale(1); }
+    35% { transform: scale(1.06) translateY(-10px); background: var(--yellow); border-color: #fff; box-shadow: 0 15px 50px var(--yellow-glow); }
+    100% { transform: scale(1.02); border-color: var(--yellow); }
+}
+.fx-win-pro { animation: proDashWin 0.45s cubic-bezier(0.2, 0.9, 0.3, 1) forwards !important; }
+.fx-win-pro .contender-name, .fx-win-pro .duel-seed { color: #000 !important; }
+
+/* 3. БАТЯ: Нокаут + Тряска арены + Вылет проигравшего */
+@keyframes batyaKnockoutWin {
+    0% { transform: scale(1); }
+    30% { transform: scale(1.1); background: var(--yellow); border-color: #fff; box-shadow: 0 0 80px var(--yellow); }
+    60% { transform: scale(1.04); }
+    100% { transform: scale(1.02); border-color: var(--yellow); }
+}
+.fx-win-batya { animation: batyaKnockoutWin 0.5s ease forwards !important; z-index: 10; }
+.fx-win-batya .contender-name, .fx-win-batya .duel-seed { color: #000 !important; }
+
+@keyframes batyaKnockoutLose {
+    0% { transform: scale(1) rotate(0deg); opacity: 1; }
+    100% { transform: scale(0.85) translateY(35px) rotate(-8deg); opacity: 0.15; filter: grayscale(1); }
+}
+.fx-lose-batya { animation: batyaKnockoutLose 0.5s ease forwards !important; }
+
+@keyframes arenaQuake {
+    0%, 100% { transform: translate(0, 0); }
+    20% { transform: translate(-6px, 4px); }
+    40% { transform: translate(6px, -4px); }
+    60% { transform: translate(-4px, -2px); }
+    80% { transform: translate(4px, 2px); }
+}
+.fx-arena-shake { animation: arenaQuake 0.4s ease; }
+
+/* Ударная волна (жёлто-белая) */
+.shockwave-ring {
+    position: fixed;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 4px solid var(--yellow);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 99;
+    animation: shockwaveExpand 0.6s ease-out forwards;
+}
+
+@keyframes shockwaveExpand {
+    0% { width: 20px; height: 20px; opacity: 1; border-width: 6px; }
+    100% { width: 360px; height: 360px; opacity: 0; border-width: 1px; }
+}
